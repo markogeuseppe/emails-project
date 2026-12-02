@@ -1,15 +1,15 @@
 from datasets import load_dataset
 
-# Cargar el split de entrenamiento desde Hugging Face
+# Load the training split from Hugging Face
 ds = load_dataset("Yale-LILY/aeslc", split="train")
 
-# Filtrar correos vacíos sobre el propio dataset para que los índices de ds y documents coincidan siempre
+# Filter empty emails on the dataset itself so that ds and documents indexes always match
 ds = ds.filter(lambda row: row["email_body"] is not None and len(row["email_body"].strip()) > 0)
 
-# Lista de textos que se usarán para TF-IDF y embeddings
+# List of texts to be used for TF-IDF and embeddings
 documents = list(ds["email_body"])
 
-# Estadísticas básicas (tokenización simple por espacios, estándar para este chequeo rápido)
+# Basic statistics (simple tokenization by spaces, standard for this quick check)
 num_docs = len(documents)
 total_tokens = sum(len(doc.split()) for doc in documents)
 avg_tokens = total_tokens / num_docs
